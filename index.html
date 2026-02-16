@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketWizards Forex Academy - Master Forex Trading</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            background: #ffffff;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0b1e33;
+        }
+
+        .logo span {
+            color: #f1c40f;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: #1e293b;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #f1c40f;
+        }
+
+        .nav-menu .btn {
+            background: #0b1e33;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+        }
+
+        .nav-menu .btn:hover {
+            background: #1a2f44;
+            color: white;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: #0b1e33;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 5% 80px;
+            background: linear-gradient(135deg, #f8fafc 0%, #eef2f6 100%);
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            color: #0b1e33;
+        }
+
+        .hero-content h1 span {
+            color: #f1c40f;
+            border-bottom: 4px solid #f1c40f;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #475569;
+            margin-bottom: 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0b1e33;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .hero-image {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* Contact Bar */
+        .contact-bar {
+            background: #0b1e33;
+            color: white;
+            padding: 0.8rem 5%;
+            font-size: 0.9rem;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-info i {
+            color: #f1c40f;
+        }
+
+        .social-mini {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-mini a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .social-mini a:hover {
+            color: #f1c40f;
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            background: white;
+            padding: 2rem 5%;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .badges-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #475569;
+        }
+
+        .badge i {
+            font-size: 1.5rem;
+            color: #f1c40f;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 5%;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #0b1e33;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: #475569;
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: #f1c40f;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            color: #0b1e33;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #0b1e33;
+        }
+
+        .service-desc {
+            color: #475569;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Pricing Cards */
+        .pricing-options {
+            margin: 1.5rem 0;
+        }
+
+        .pricing-tier {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tier-name {
+            font-weight: 600;
+            color: #0b1e33;
+        }
+
+        .tier-price {
+            font-weight: 700;
+            color: #f1c40f;
+            font-size: 1.2rem;
+        }
+
+        .tier-old-price {
+            text-decoration: line-through;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-right: 0.5rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .service-features li {
+            margin: 0.8rem 0;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-features li::before {
+            content: "✓";
+            color: #f1c40f;
+            font-weight: bold;
+        }
+
+        .btn-service {
+            width: 100%;
+            padding: 1rem;
+            background: #0b1e33;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-service:hover {
+            background: #1a2f44;
+        }
+
+        /* Mentorship Card Specific */
+        .mentorship-card .pricing-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        /* Signals Card Specific */
+        .signals-pricing {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .signal-plan {
+            flex: 1;
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .signal-plan .plan-name {
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+
+        .signal-plan .plan-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0b1e33;
+        }
+
+        .signal-plan .plan-price span {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* Robot Card */
+        .robot-price {
+            background: linear-gradient(135deg, #0b1e33, #1a2f44);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .robot-price .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .robot-price .price span {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 5%;
+            background: #f8fafc;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-item i {
+            font-size: 2.5rem;
+            color: #f1c40f;
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #0b1e33;
+        }
+
+        .feature-item p {
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 5%;
+            background: white;
+        }
+
+        .testimonials-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            color: #475569;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: #0b1e33;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f1c40f;
+            font-weight: 600;
+        }
+
+        .author-info h5 {
+            font-weight: 600;
+            color: #0b1e33;
+        }
+
+        .author-info p {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* Social Connect Section */
+        .social-connect {
+            padding: 60px 5%;
+            background: linear-gradient(135deg, #f8fafc, #eef2f6);
+            text-align: center;
+        }
+
+        .social-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .social-container h2 {
+            font-size: 2rem;
+            color: #0b1e33;
+            margin-bottom: 1rem;
+        }
+
+        .social-container p {
+            color: #475569;
+            margin-bottom: 2rem;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .social-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-decoration: none;
+            color: #0b1e33;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .social-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .social-item i {
+            font-size: 2rem;
+        }
+
+        .social-item span {
+            font-weight: 600;
+        }
+
+        .social-item small {
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+
+        .social-item.instagram:hover { background: linear-gradient(45deg, #f09433, #d62976, #962fbf); color: white; }
+        .social-item.tiktok:hover { background: #000000; color: white; }
+        .social-item.facebook:hover { background: #1877f2; color: white; }
+        .social-item.whatsapp:hover { background: #25d366; color: white; }
+        .social-item.telegram:hover { background: #0088cc; color: white; }
+        .social-item.youtube:hover { background: #ff0000; color: white; }
+        .social-item.twitter:hover { background: #1da1f2; color: white; }
+        .social-item.linkedin:hover { background: #0077b5; color: white; }
+
+        /* CTA Section */
+        .cta {
+            padding: 60px 5%;
+            background: linear-gradient(135deg, #0b1e33, #1a2f44);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta .btn {
+            background: #f1c40f;
+            color: #0b1e33;
+            padding: 1rem 2.5rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .cta .btn:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        .footer {
+            background: white;
+            padding: 60px 5% 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            color: #0b1e33;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-section p {
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #475569;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #f1c40f;
+        }
+
+        .contact-details li i {
+            color: #f1c40f;
+            width: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: #f1f5f9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0b1e33;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background: #f1c40f;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .services-grid,
+            .features-grid,
+            .testimonials-grid,
+            .social-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: white;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem;
+                gap: 1.5rem;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .services-grid,
+            .features-grid,
+            .testimonials-grid,
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .badges-container {
+                justify-content: center;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-container {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .signals-pricing {
+                flex-direction: column;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .social-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fadeInUp {
+            animation: fadeInUp 0.6s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Contact Bar -->
+    <div class="contact-bar">
+        <div class="contact-container">
+            <div class="contact-info">
+                <span><i>📞</i> +256 774 800658</span>
+                <span><i>📞</i> +256 747 532027</span>
+                <span><i>✉️</i> info@marketwizardsforexacademy.com</span>
+            </div>
+            <div class="social-mini">
+                <a href="https://instagram.com/marketwizardsforexacademy" target="_blank">📷 Instagram</a>
+                <a href="https://tiktok.com/@marketwizardsforexacademy" target="_blank">🎵 TikTok</a>
+                <a href="https://facebook.com/marketwizardsforexacademy" target="_blank">📘 Facebook</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">MarketWizards<span>FX</span></div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#testimonials">Success Stories</a></li>
+                <li><a href="#connect">Connect</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#pricing" class="btn">Join Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content fadeInUp">
+                <h1>Master Forex Trading with <span>Market Wizards</span></h1>
+                <p>Join 15,000+ successful traders who have transformed their trading journey with our mentorship, signals, and automated trading solutions.</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">15K+</span>
+                        <span class="stat-label">Active Traders</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">92%</span>
+                        <span class="stat-label">Success Rate</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Support</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1642790551116-18e150f248e3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Trading Dashboard">
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <div class="trust-badges">
+        <div class="badges-container">
+            <div class="badge">
+                <i>⭐</i>
+                <span>4.9/5 Rating (2.5K+ reviews)</span>
+            </div>
+            <div class="badge">
+                <i>🔒</i>
+                <span>Secure & Regulated</span>
+            </div>
+            <div class="badge">
+                <i>💎</i>
+                <span>Premium Trading Tools</span>
+            </div>
+            <div class="badge">
+                <i>🎓</i>
+                <span>Expert Mentors</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <h2>Choose Your Trading Path</h2>
+            <p>Comprehensive solutions tailored to your trading goals and experience level</p>
+        </div>
+        <div class="services-grid">
+            <!-- Mentorship Card -->
+            <div class="service-card mentorship-card">
+                <div class="service-icon">👨‍🏫</div>
+                <h3>Expert Mentorship</h3>
+                <p class="service-desc">Personal guidance from professional traders with 10+ years of experience</p>
+                
+                <div class="pricing-options">
+                    <div class="pricing-tier">
+                        <span class="tier-name">Physical Session</span>
+                        <div>
+                            <span class="tier-old-price">$199</span>
+                            <span class="tier-price">$159</span>
+                        </div>
+                    </div>
+                    <div class="pricing-tier">
+                        <span class="tier-name">Online Course</span>
+                        <div>
+                            <span class="tier-old-price">$150</span>
+                            <span class="tier-price">$100</span>
+                        </div>
+                    </div>
+                    <div class="pricing-tier">
+                        <span class="tier-name">One-on-One VIP</span>
+                        <span class="tier-price">$299</span>
+                    </div>
+                </div>
+
+                <ul class="service-features">
+                    <li>Personalized trading plan</li>
+                    <li>Live trading sessions</li>
+                    <li>Risk management strategies</li>
+                    <li>Weekly market analysis</li>
+                    <li>Lifetime community access</li>
+                </ul>
+                <button class="btn-service">Enroll Now</button>
+            </div>
+
+            <!-- Signals Card -->
+            <div class="service-card">
+                <div class="service-icon">📈</div>
+                <h3>Premium Signals</h3>
+                <p class="service-desc">High-probability trading signals with detailed analysis</p>
+                
+                <div class="signals-pricing">
+                    <div class="signal-plan">
+                        <div class="plan-name">Monthly</div>
+                        <div class="plan-price">$50 <span>/mo</span></div>
+                    </div>
+                    <div class="signal-plan">
+                        <div class="plan-name">Yearly</div>
+                        <div class="plan-price">$155 <span>/yr</span></div>
+                        <div style="font-size: 0.8rem; color: #10b981;">Save 74%</div>
+                    </div>
+                </div>
+
+                <ul class="service-features">
+                    <li>10-15 signals daily</li>
+                    <li>90%+ accuracy rate</li>
+                    <li>Entry, SL, TP levels</li>
+                    <li>Real-time notifications</li>
+                    <li>Weekly market report</li>
+                </ul>
+                <button class="btn-service">Subscribe Now</button>
+            </div>
+
+            <!-- Trading Robot Card -->
+            <div class="service-card">
+                <div class="service-icon">🤖</div>
+                <h3>AI Trading Robot</h3>
+                <p class="service-desc">Fully automated trading system powered by advanced algorithms</p>
+                
+                <div class="robot-price">
+                    <div class="price">$499 <span>one-time</span></div>
+                    <div style="font-size: 0.9rem; opacity: 0.9;">Lifetime license</div>
+                </div>
+
+                <ul class="service-features">
+                    <li>24/7 automated trading</li>
+                    <li>Multi-currency support</li>
+                    <li>Customizable strategies</li>
+                    <li>Risk management built-in</li>
+                    <li>Free updates forever</li>
+                    <li>Premium support</li>
+                </ul>
+                <button class="btn-service">Get The Robot</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="section-header">
+            <h2>Why Choose MarketWizardsFX</h2>
+            <p>We provide the tools and knowledge you need to succeed in Forex trading</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-item">
+                <i>📊</i>
+                <h4>Real-Time Analysis</h4>
+                <p>Get instant market insights and trading opportunities</p>
+            </div>
+            <div class="feature-item">
+                <i>🛡️</i>
+                <h4>Risk Management</h4>
+                <p>Learn proper position sizing and risk control</p>
+            </div>
+            <div class="feature-item">
+                <i>⚡</i>
+                <h4>Fast Execution</h4>
+                <p>Lightning-fast signal delivery and trade execution</p>
+            </div>
+            <div class="feature-item">
+                <i>📱</i>
+                <h4>Mobile Friendly</h4>
+                <p>Access signals and manage trades on the go</p>
+            </div>
+            <div class="feature-item">
+                <i>🎯</i>
+                <h4>High Accuracy</h4>
+                <p>Proven track record with 90%+ success rate</p>
+            </div>
+            <div class="feature-item">
+                <i>💬</i>
+                <h4>24/7 Support</h4>
+                <p>Get help whenever you need it</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Connect Section -->
+    <section class="social-connect" id="connect">
+        <div class="social-container">
+            <h2>Connect With Us</h2>
+            <p>Follow us on social media for daily trading tips, signals, and market updates</p>
+            <div class="social-grid">
+                <a href="https://instagram.com/marketwizardsforexacademy" target="_blank" class="social-item instagram">
+                    <i>📷</i>
+                    <span>Instagram</span>
+                    <small>@marketwizardsforexacademy</small>
+                </a>
+                <a href="https://tiktok.com/@marketwizardsforexacademy" target="_blank" class="social-item tiktok">
+                    <i>🎵</i>
+                    <span>TikTok</span>
+                    <small>@marketwizardsforexacademy</small>
+                </a>
+                <a href="https://facebook.com/marketwizardsforexacademy" target="_blank" class="social-item facebook">
+                    <i>📘</i>
+                    <span>Facebook</span>
+                    <small>@marketwizardsforexacademy</small>
+                </a>
+                <a href="https://wa.me/256774800658" target="_blank" class="social-item whatsapp">
+                    <i>💬</i>
+                    <span>WhatsApp</span>
+                    <small>+256 774 800658</small>
+                </a>
+                <a href="https://t.me/marketwizardsforexacademy" target="_blank" class="social-item telegram">
+                    <i>📱</i>
+                    <span>Telegram</span>
+                    <small>@marketwizardsfx</small>
+                </a>
+                <a href="https://youtube.com/@marketwizardsforexacademy" target="_blank" class="social-item youtube">
+                    <i>▶️</i>
+                    <span>YouTube</span>
+                    <small>MarketWizardsFX</small>
+                </a>
+                <a href="https://twitter.com/mwizardsfx" target="_blank" class="social-item twitter">
+                    <i>🐦</i>
+                    <span>Twitter (X)</span>
+                    <small>@mwizardsfx</small>
+                </a>
+                <a href="https://linkedin.com/company/marketwizardsforexacademy" target="_blank" class="social-item linkedin">
+                    <i>💼</i>
+                    <span>LinkedIn</span>
+                    <small>MarketWizardsFX</small>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header">
+            <h2>Success Stories</h2>
+            <p>Join thousands of traders who have transformed their trading journey</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-text">"The mentorship program completely changed my approach to trading. I'm now consistently profitable and have recovered my investment many times over."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JD</div>
+                    <div class="author-info">
+                        <h5>John Davidson</h5>
+                        <p>Professional Trader</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"Their signals are incredibly accurate. The detailed analysis helps me understand the market better. Best investment I've made in my trading career."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SW</div>
+                    <div class="author-info">
+                        <h5>Sarah Williams</h5>
+                        <p>Signal Subscriber</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-text">"The trading bot runs 24/7 and has been generating consistent returns. The customization options are great and support team is always helpful."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">MC</div>
+                    <div class="author-info">
+                        <h5>Michael Chen</h5>
+                        <p>Bot User</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-container">
+            <h2>Ready to Start Your Trading Journey?</h2>
+            <p>Join MarketWizardsFX today and get access to expert mentorship, premium signals, and advanced trading tools.</p>
+            <a href="#" class="btn">Get Started Now</a>
+        </div>
+    </section
